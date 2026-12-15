@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07090E">
+    <title>Канон Трёх Истоков и Единого Баланса | Официальный Портал Проекта</title>
+    <meta name="description" content="Канон Трёх Истоков и Единого Баланса (Triad Canon) — прикладная инженерия человека на стыке нейробиологии, биофизики и даосского принципа У-вэй. Книги, источники и приложения NeuroForge, BreathForge, BodyForge и Триада.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #07090E;
+            --bg-surface: #0F131C;
+            --bg-elevated: #161C29;
+            --accent-cyan: #00F5D4;
+            --accent-amber: #FFB703;
+            --accent-indigo: #818CF8;
+            --accent-rose: #FF3B5C;
+        }
+        body {
+            background-color: var(--bg-void);
+            color: #E6EDF3;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        .bg-cosmic-grid {
+            background-size: 48px 48px;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(0, 245, 212, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 80% 35%, rgba(129, 140, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(255, 183, 3, 0.06) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        }
+        .portal-card {
+            background: linear-gradient(155deg, rgba(20, 26, 39, 0.88), rgba(11, 14, 22, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .portal-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 245, 212, 0.38);
+            box-shadow: 0 20px 45px -15px rgba(0, 245, 212, 0.14);
+        }
+        .visual-banner-art {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06), transparent 75%);
+        }
+        .visual-banner-art svg {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .portal-card:hover .visual-banner-art svg {
+            transform: scale(1.07);
+        }
+        .glass-nav {
+            background: rgba(7, 9, 14, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #07090E; }
+        ::-webkit-scrollbar-thumb { background: #222B3C; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-cosmic-grid antialiased selection:bg-[#00F5D4] selection:text-[#07090E]">
+
+    <!-- Уведомление (Toast) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#161C29] border border-[#00F5D4]/45 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#00F5D4] animate-ping"></span>
+            <span id="toastText" class="text-xs sm:text-sm font-mono-tech">Готово</span>
+        </div>
+    </div>
+
+    <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500/25 via-[#00F5D4]/20 to-[#FFB703]/25 border border-white/15 flex items-center justify-center shadow-lg">
+                    <svg class="w-5 h-5 text-[#00F5D4] group-hover:rotate-180 transition-transform duration-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <polygon points="12 3 21 19 3 19"></polygon>
+                        <circle cx="12" cy="14" r="3"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <div data-i18n="brand_title" class="font-bold text-white tracking-tight text-sm sm:text-base leading-tight">КАНОН ТРЁХ ИСТОКОВ</div>
+                    <div data-i18n="brand_sub" class="font-mono-tech text-[10px] text-[#8B9BB4] uppercase tracking-wider">TRIAD CANON // ЕДИНЫЙ БАЛАНС</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-5 text-xs font-mono-tech text-slate-300">
+                <a href="#meaning" data-i18n="nav_meaning" class="hover:text-[#00F5D4] transition">СМЫСЛ И ПУТЬ</a>
+                <a href="#books" data-i18n="nav_books" class="hover:text-[#00F5D4] transition">КНИГИ И ИСТОЧНИКИ</a>
+                <a href="#apps" data-i18n="nav_apps" class="hover:text-[#00F5D4] transition">ПРИЛОЖЕНИЯ FORGE</a>
+                <a href="#author" data-i18n="nav_author" class="hover:text-[#00F5D4] transition">АВТОР И ПАСПОРТ</a>
+                <a href="#support" data-i18n="nav_support" class="hover:text-[#FFB703] transition">ПОДДЕРЖАТЬ</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Переключатель языков RU / EN -->
+                <div class="inline-flex items-center rounded-xl bg-white/5 border border-white/15 p-0.5 font-mono-tech text-xs" role="group" aria-label="Language switcher">
+                    <button id="langBtnRu" type="button" onclick="setLanguage('ru')" class="px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1 bg-[#00F5D4] text-[#07090E]">
+                        <span>🇷🇺</span>
+                        <span>RU</span>
+                    </button>
+                    <button id="langBtnEn" type="button" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1 text-slate-300 hover:text-white">
+                        <span>🇬🇧</span>
+                        <span>EN</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="openLinkManager()" class="px-3.5 py-2 rounded-xl bg-[#00F5D4]/15 hover:bg-[#00F5D4]/25 border border-[#00F5D4]/40 text-[#00F5D4] font-mono-tech text-xs font-bold transition flex items-center gap-1.5">
+                    <span>🔗</span>
+                    <span data-i18n="portal_btn_desktop" class="hidden sm:inline">Настроить портал</span>
+                    <span data-i18n="portal_btn_mobile" class="sm:hidden">Пульт</span>
+                </button>
+                <a href="#apps" data-i18n="download_btn" class="px-4 py-2 rounded-xl bg-white text-[#07090E] font-mono-tech text-xs font-bold hover:bg-slate-200 transition">
+                    Скачать ⬇
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         1. HERO-СЕКЦИЯ: ИДЕЯ, У-ВЭЙ И ГОРИЗОНТ 120–150 ЛЕТ
+         ========================================================================= -->
+    <section id="top" class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono-tech text-[#00F5D4]">
+                        <span class="w-2 h-2 rounded-full bg-[#00F5D4] animate-pulse"></span>
+                        <span data-i18n="hero_badge">ПРИКЛАДНАЯ ИНЖЕНЕРИЯ ЧЕЛОВЕКА · НАУКА × У-ВЭЙ</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
+                        <span data-i18n="hero_title_1">Канон Трёх Истоков</span> <br>
+                        <span data-i18n="hero_title_2" class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-[#00F5D4] to-[#FFB703]">
+                            и Единого Баланса
+                        </span>
+                    </h1>
+
+                    <p data-i18n-html="hero_desc" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Трактат и цифровая экосистема, объединяющие точность современной нейробиологии, биофизики и митохондриальной медицины (Ян) с холистической ясностью даосского принципа <strong>У-вэй</strong> (Инь). От выхода из биологического автопилота — к управлению собственным «процентом мощности» и горизонту активной жизни <strong>120–150 лет</strong>.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#books" data-i18n="cta_books" class="px-6 py-3.5 rounded-2xl bg-[#00F5D4] text-[#07090E] font-mono-tech font-bold text-xs sm:text-sm hover:opacity-90 transition shadow-lg shadow-[#00F5D4]/20">
+                            📖 КНИГИ И ИСТОЧНИКИ
+                        </a>
+                        <a href="#apps" data-i18n="cta_apps" class="px-6 py-3.5 rounded-2xl bg-[#161C29] hover:bg-white/10 border border-white/15 text-white font-mono-tech font-semibold text-xs sm:text-sm transition">
+                            ⚡ СКАЧАТЬ ПРИЛОЖЕНИЯ
+                        </a>
+                        <a href="#support" data-i18n="cta_support" class="px-5 py-3.5 rounded-2xl bg-[#FFB703]/15 hover:bg-[#FFB703]/25 border border-[#FFB703]/40 text-[#FFB703] font-mono-tech font-bold text-xs transition">
+                            💛 Поддержать проект
+                        </a>
+                    </div>
+
+                    <!-- Три ключевых ориентира -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl mx-auto lg:mx-0 border-t border-white/10">
+                        <div>
+                            <div data-i18n="stat_1_val" class="font-mono-tech text-lg sm:text-2xl font-bold text-white">3 Книги</div>
+                            <div data-i18n="stat_1_lbl" class="text-xs text-slate-400">19 глав трактата</div>
+                        </div>
+                        <div>
+                            <div data-i18n="stat_2_val" class="font-mono-tech text-lg sm:text-2xl font-bold text-[#00F5D4]">4 Модуля</div>
+                            <div data-i18n="stat_2_lbl" class="text-xs text-slate-400">Живая лаборатория</div>
+                        </div>
+                        <div>
+                            <div data-i18n="stat_3_val" class="font-mono-tech text-lg sm:text-2xl font-bold text-[#FFB703]">120–150</div>
+                            <div data-i18n="stat_3_lbl" class="text-xs text-slate-400">Лет ясного ресурса</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Визуальный арт-портал Трёх Истоков с кликабельными переходами -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-[2rem] bg-gradient-to-b from-[#131926] to-[#0A0D14] border border-white/15 p-6 flex items-center justify-center shadow-2xl">
+                        <div class="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_50%_45%,rgba(0,245,212,0.14),transparent_68%)] pointer-events-none"></div>
+
+                        <!-- Сакральная геометрия Триады -->
+                        <svg class="absolute inset-6 w-[calc(100%-3rem)] h-[calc(100%-3rem)]" viewBox="0 0 240 240">
+                            <circle cx="120" cy="128" r="88" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+                            <circle cx="120" cy="128" r="56" fill="none" stroke="rgba(0,245,212,0.14)" stroke-width="1"/>
+                            <polygon points="120,26 208,186 32,186" fill="rgba(0,245,212,0.04)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                            <line x1="120" y1="26" x2="120" y2="132" stroke="#818CF8" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <line x1="208" y1="186" x2="120" y2="132" stroke="#00F5D4" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <line x1="32" y1="186" x2="120" y2="132" stroke="#FFB703" stroke-width="1.2" stroke-dasharray="3 3"/>
+                        </svg>
+
+                        <!-- Вершина 1: Шэнь -->
+                        <a href="#app-neuroforge" class="absolute top-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-2xl bg-[#11162B]/95 border border-indigo-400/55 text-center hover:scale-105 transition shadow-lg">
+                            <div data-i18n="triad_shen_lbl" class="text-[10px] font-mono-tech text-indigo-300">ШЭНЬ · СОЗНАНИЕ</div>
+                            <div class="text-xs sm:text-sm font-bold text-white">NeuroForge →</div>
+                        </a>
+
+                        <!-- Вершина 2: Цзин -->
+                        <a href="#app-bodyforge" class="absolute bottom-6 left-4 px-4 py-2.5 rounded-2xl bg-[#221A0E]/95 border border-amber-400/55 text-center hover:scale-105 transition shadow-lg">
+                            <div data-i18n="triad_jing_lbl" class="text-[10px] font-mono-tech text-amber-300">ЦЗИН · ТЕЛО И МОСТЫ</div>
+                            <div class="text-xs sm:text-sm font-bold text-white">BodyForge →</div>
+                        </a>
+
+                        <!-- Вершина 3: Ци -->
+                        <a href="#app-breathforge" class="absolute bottom-6 right-4 px-4 py-2.5 rounded-2xl bg-[#0B2220]/95 border border-[#00F5D4]/55 text-center hover:scale-105 transition shadow-lg">
+                            <div data-i18n="triad_qi_lbl" class="text-[10px] font-mono-tech text-[#00F5D4]">ЦИ · ДЫХАНИЕ</div>
+                            <div class="text-xs sm:text-sm font-bold text-white">BreathForge →</div>
+                        </a>
+
+                        <!-- Центр: Триада -->
+                        <a href="#app-triada" class="relative z-10 w-36 text-center p-3.5 rounded-2xl bg-[#07090E]/95 border border-white/25 hover:border-[#00F5D4] transition shadow-xl">
+                            <div data-i18n="triad_center_lbl" class="text-[10px] font-mono-tech text-[#00F5D4] uppercase">Единый Баланс</div>
+                            <div data-i18n="triad_center_title" class="text-sm font-extrabold text-white mt-0.5">ТРИАДА</div>
+                            <div data-i18n="triad_center_sub" class="text-[10px] text-slate-400 mt-0.5">Телеметрия & Ритм</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         2. СМЫСЛ СИСТЕМЫ: К ЧЕМУ ЭТО ПРИВЕДЁТ И ТРИ ЭТАПА ПУТИ
+         ========================================================================= -->
+    <section id="meaning" class="py-16 sm:py-24 border-t border-white/5 bg-[#0C1018]/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="max-w-3xl">
+                <span data-i18n="meaning_badge" class="font-mono-tech text-xs text-[#00F5D4] uppercase tracking-widest">ФИЛОСОФИЯ И БИОФИЗИКА КАНОНА</span>
+                <h2 data-i18n="meaning_title" class="text-2xl sm:text-4xl font-bold text-white mt-2">Зачем создан этот трактат и к чему он ведёт</h2>
+                <p data-i18n-html="meaning_desc" class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+                    Большинство людей проживают жизнь в режиме слепого автопилота, тратя природный ресурс без понимания законов системы. Попытка «взломать» организм грубой силой воли оборачивается откатами и выгоранием. Истинный <strong>У-вэй</strong> — это искусство сёрфера на волне: изучение законов потока и переход в роль осознанного рулевого.
+                </p>
+            </div>
+
+            <!-- Три этапа эволюции человека -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="portal-card rounded-3xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stage1_badge" class="font-mono-tech text-xs px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">ЭТАП I · ИСХОДНАЯ ТОЧКА</span>
+                        <span class="font-mono-tech text-xs text-slate-500">01</span>
+                    </div>
+                    <h3 data-i18n="stage1_title" class="text-lg font-bold text-white">Слепой дрейф (Власть автопилота)</h3>
+                    <p data-i18n="stage1_desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Человеком управляют древние рефлексы, скачки кортизола, поверхностное дыхание и дофаминовый шум. Энергия утекает через хроническое напряжение и фрагментацию внимания.
+                    </p>
+                </div>
+
+                <div class="portal-card rounded-3xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stage2_badge" class="font-mono-tech text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">ЭТАП II · ПРОБУЖДЕНИЕ</span>
+                        <span class="font-mono-tech text-xs text-slate-500">02</span>
+                    </div>
+                    <h3 data-i18n="stage2_title" class="text-lg font-bold text-white">Зазор и выравнивание Триады</h3>
+                    <p data-i18n="stage2_desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Включение позиции Наблюдателя, калибровка внутреннего радара (интероцепции) и синхронное укрепление Сознания (Шэнь), Тела (Цзин) и Дыхания (Ци) по Закону бочки Либиха.
+                    </p>
+                </div>
+
+                <div class="portal-card rounded-3xl p-6 space-y-3 border-[#00F5D4]/30">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stage3_badge" class="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#00F5D4]/15 text-[#00F5D4] border border-[#00F5D4]/30">ЭТАП III · МАСТЕРСТВО У-ВЭЙ</span>
+                        <span class="font-mono-tech text-xs text-slate-500">03</span>
+                    </div>
+                    <h3 data-i18n="stage3_title" class="text-lg font-bold text-white">Управление потоком и горизонт 120–150 лет</h3>
+                    <p data-i18n="stage3_desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Осознанное управление «процентом мощности» без разрушения сосуда, волновой ритм Ян–Инь и сохранение ясного ума и прочного тела до эпохи регенеративных биотехнологий.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         3. КНИГИ И ИСТОЧНИКИ КАНОНА
+         ========================================================================= -->
+    <section id="books" class="py-16 sm:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span data-i18n="books_badge" class="font-mono-tech text-xs text-[#00F5D4] uppercase tracking-widest">БИБЛИОТЕКА ТРАКТАТА · 19 РАЗДЕЛОВ</span>
+                    <h2 data-i18n="books_title" class="text-2xl sm:text-4xl font-bold text-white mt-2">Книги и Источники Канона</h2>
+                    <p data-i18n="books_desc" class="text-sm text-slate-400 mt-1.5">Универсальные карточки: прикрепите любую ссылку (облако, сайт, PDF, DOCX, аудио или репозиторий) в Пульте Автора.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="openTocModal()" data-i18n="books_toc_btn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono-tech text-xs font-semibold transition">
+                        📑 Полное оглавление (19 гл.)
+                    </button>
+                    <button type="button" onclick="openLinkManager()" data-i18n="books_attach_btn" class="px-4 py-2.5 rounded-xl bg-[#00F5D4]/15 hover:bg-[#00F5D4]/25 border border-[#00F5D4]/40 text-[#00F5D4] font-mono-tech text-xs font-bold transition">
+                        🔗 Прикрепить ссылки на книги
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка карточек книг -->
+            <div id="booksCardsGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+            <!-- Блок сводного тома и архива первоисточников -->
+            <div class="portal-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 font-mono-tech text-xs text-[#FFB703]">
+                        <span>📚</span> <span data-i18n="archive_badge">АРХИВ ПЕРВОИСТОЧНИКОВ И СВОДНЫЙ ТОМ ТРАКТАТА</span>
+                    </div>
+                    <h3 data-i18n="archive_title" class="text-xl font-bold text-white">Полный Свод Знаний и База Исследований</h3>
+                    <p data-i18n="archive_desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Единая точка доступа ко всем 19 разделам, научным обоснованиям и сводной рукописи Канона. Работает с любой внешней ссылкой на облачный диск, сайт или документ.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <button type="button" onclick="triggerResourceLink('archiveUrl')" data-i18n="archive_open_btn" class="px-5 py-3 rounded-2xl bg-[#FFB703] text-[#07090E] font-mono-tech text-xs font-bold hover:opacity-90 transition">
+                        🌐 Открыть Базу Источников ↗
+                    </button>
+                    <button type="button" onclick="triggerResourceLink('fullSwod')" data-i18n="archive_dl_btn" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono-tech text-xs font-bold transition">
+                        ⬇ Скачать Полный Том
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. ПРИЛОЖЕНИЯ ЭКОСИСТЕМЫ FORGE
+         ========================================================================= -->
+    <section id="apps" class="py-16 sm:py-24 border-t border-white/5 bg-[#0C1018]/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span data-i18n="apps_badge" class="font-mono-tech text-xs text-[#00F5D4] uppercase tracking-widest">ЖИВАЯ ПРАКТИКА И ТЕЛЕМЕТРИЯ</span>
+                    <h2 data-i18n="apps_title" class="text-2xl sm:text-4xl font-bold text-white mt-2">Приложения Экосистемы Канона</h2>
+                    <p data-i18n="apps_desc" class="text-sm text-slate-400 mt-1.5 max-w-2xl">
+                        Четыре инструмента для тренировки каждого из Трёх Истоков. Вставьте ссылки на веб-версии, магазины приложений, APK или репозитории — без привязки к одному сервису.
+                    </p>
+                </div>
+                <button type="button" onclick="openLinkManager()" data-i18n="apps_config_btn" class="px-4 py-2.5 rounded-xl bg-[#00F5D4]/15 hover:bg-[#00F5D4]/25 border border-[#00F5D4]/40 text-[#00F5D4] font-mono-tech text-xs font-bold transition">
+                    📲 Настроить ссылки приложений
+                </button>
+            </div>
+
+            <!-- 4 карточки приложений -->
+            <div id="appsCardsGrid" class="grid md:grid-cols-2 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         5. ОБ АВТОРЕ И УНИВЕРСАЛЬНЫЙ ПАСПОРТ АВТОРСТВА КАНОНА
+         ========================================================================= -->
+    <section id="author" class="py-16 sm:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="portal-card rounded-[2rem] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Аватар / Герб Автора -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center space-y-4">
+                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-[#00F5D4]/20 to-[#FFB703]/20 border border-white/15 p-1 flex items-center justify-center shadow-2xl relative overflow-hidden">
+                        <img id="authorAvatarImg" src="" alt="Author" class="hidden w-full h-full object-cover rounded-[1.35rem]" onerror="this.classList.add('hidden')">
+                        <svg id="authorFallbackArt" class="w-24 h-24 text-[#00F5D4]" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <polygon points="50,16 82,72 18,72" stroke="#FFB703" stroke-width="2" fill="rgba(255,183,3,0.08)"/>
+                            <circle cx="50" cy="53" r="10" stroke="#818CF8" stroke-width="2" fill="rgba(129,140,248,0.15)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div id="authorNameDisplay" class="text-xl font-bold text-white">Автор и Архитектор Канона</div>
+                        <div id="authorRoleDisplay" class="font-mono-tech text-xs text-[#00F5D4] mt-1">Исследователь · Первооткрыватель Триады</div>
+                    </div>
+
+                    <!-- Паспорт авторства -->
+                    <div class="w-full p-4 rounded-2xl bg-[#07090E]/90 border border-[#00F5D4]/30 text-left space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span data-i18n="passport_badge" class="font-mono-tech text-[10px] text-[#00F5D4] uppercase font-bold">🛡 ПАСПОРТ АВТОРСТВА</span>
+                            <span id="authorshipYearBadge" class="font-mono-tech text-[10px] text-slate-400">2026</span>
+                        </div>
+                        <div id="authorshipRecordDisplay" class="text-xs text-slate-300 leading-relaxed">
+                            Оригинальная концепция «Канон Трёх Истоков и Единого Баланса (Triad Canon)» и архитектура экосистемы FORGE.
+                        </div>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <button type="button" onclick="copyCitationBlock()" data-i18n="passport_copy_btn" class="flex-1 py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono-tech text-[10px] font-bold transition">
+                                📋 Скопировать цитату
+                            </button>
+                            <button id="authorshipProofBtn" type="button" onclick="openAuthorshipProof()" data-i18n="passport_proof_btn" class="flex-1 py-2 px-2.5 rounded-xl bg-[#00F5D4]/15 hover:bg-[#00F5D4]/25 border border-[#00F5D4]/35 text-[#00F5D4] font-mono-tech text-[10px] font-bold transition">
+                                🔍 Пруф / Реестр ↗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Манифест и карточки каналов автора -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="space-y-3">
+                        <div data-i18n="author_badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono-tech text-xs text-[#FFB703]">
+                            ВЕКТОР АВТОРА // О ПРОЕКТЕ И ИДЕЕ
+                        </div>
+                        <h2 id="authorHeadlineDisplay" data-i18n="author_headline" class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                            Соединить строгую науку и живую практику без эзотерического тумана
+                        </h2>
+                        <p id="authorBioDisplay" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Этот проект родился из личного поиска: как перестать быть заложником автоматических реакций, сохранить ясность ума, прочность сосудов и высокий энергетический ресурс на десятилетия вперёд. Каждый протокол в Каноне проверен на стыке нейробиологии, биофизики и личной телеметрии — чтобы любой человек мог взять в руки понятную карту, измеримые приборы и пройти путь от слепого дрейфа к роли рулевого своей реальности.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-between">
+                            <span data-i18n="author_channels_title" class="font-mono-tech text-xs text-slate-400 uppercase">Официальные каналы, ресурсы и ссылки автора</span>
+                            <button type="button" onclick="openLinkManager()" data-i18n="author_add_btn" class="font-mono-tech text-xs text-[#00F5D4] hover:underline">+ Добавить / изменить</button>
+                        </div>
+                        <div id="authorCustomCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         6. ПОДДЕРЖКА И ДОНАТЫ
+         ========================================================================= -->
+    <section id="support" class="py-16 sm:py-24 border-t border-white/5 bg-[#0C1018]/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <span data-i18n="support_badge" class="font-mono-tech text-xs text-[#FFB703] uppercase tracking-widest">ЭНЕРГООБМЕН И РАЗВИТИЕ ЭКОСИСТЕМЫ</span>
+                    <h2 data-i18n="support_title" class="text-2xl sm:text-4xl font-bold text-white mt-2">Поддержать Автора и Развитие Канона</h2>
+                    <p data-i18n="support_desc" class="text-sm text-slate-400 mt-1.5">
+                        Универсальные карточки поддержки: подходят под любую платёжную ссылку (Boosty, Patreon, Tribute, DonationAlerts, банковская карта, перевод по номеру или крипто-кошелёк).
+                    </p>
+                </div>
+                <button type="button" onclick="openLinkManager()" data-i18n="support_config_btn" class="px-4 py-2.5 rounded-xl bg-[#FFB703]/15 hover:bg-[#FFB703]/25 border border-[#FFB703]/40 text-[#FFB703] font-mono-tech text-xs font-bold transition">
+                    💳 Настроить карточки донатов
+                </button>
+            </div>
+
+            <!-- Сетка универсальных карточек поддержки -->
+            <div id="donateCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="border-t border-white/10 py-10 bg-[#05070B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech text-slate-500">
+            <div id="footerCopyright" data-i18n="footer_copy">© 2026 КАНОН ТРЁХ ИСТОКОВ И ЕДИНОГО БАЛАНСА · TRIAD CANON</div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#books" data-i18n="footer_books" class="hover:text-slate-300 transition">Книги</a>
+                <a href="#apps" data-i18n="footer_apps" class="hover:text-slate-300 transition">Приложения</a>
+                <a href="#author" data-i18n="footer_author" class="hover:text-slate-300 transition">Автор</a>
+                <a href="#support" data-i18n="footer_donate" class="hover:text-[#FFB703] transition">Донаты</a>
+                <button type="button" onclick="openLinkManager()" data-i18n="footer_studio" class="text-[#00F5D4] hover:underline">Пульт портала</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         МОДАЛЬНОЕ ОКНО: ОГЛАВЛЕНИЕ / ПРЕДПРОСМОТР КНИГИ
+         ========================================================================= -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-[#111622] border border-white/15 rounded-3xl max-w-3xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#161C29]">
+                <div>
+                    <div id="modalSub" class="font-mono-tech text-xs text-[#00F5D4]">КАНОН ТРЁХ ИСТОКОВ</div>
+                    <h3 id="modalTitle" class="text-lg font-bold text-white">Заголовок</h3>
+                </div>
+                <button type="button" onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">✕</button>
+            </div>
+            <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed"></div>
+            <div class="px-6 py-4 border-t border-white/10 bg-[#07090E]/70 flex justify-end gap-2.5">
+                <button id="modalActionBtn" type="button" data-i18n="modal_action_btn" class="px-5 py-2.5 rounded-xl bg-[#00F5D4] text-[#07090E] font-mono-tech text-xs font-bold">Скачать / Перейти ↗</button>
+                <button type="button" onclick="closePreviewModal()" data-i18n="modal_close_btn" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-mono-tech text-xs">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         МОДАЛЬНОЕ ОКНО: УНИВЕРСАЛЬНЫЙ ПУЛЬТ УПРАВЛЕНИЯ ПОРТАЛОМ
+         ========================================================================= -->
+    <div id="linkManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-[#111622] border border-[#00F5D4]/35 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#161C29]">
+                <div>
+                    <div data-i18n="lm_badge" class="font-mono-tech text-xs text-[#00F5D4]">ПУЛЬТ АВТОРА // УНИВЕРСАЛЬНЫЙ КОНСТРУКТОР ССЫЛОК И КАРТОЧЕК</div>
+                    <h3 data-i18n="lm_title" class="text-lg font-bold text-white">Настройка книг, приложений, подтверждения авторства и донатов</h3>
+                </div>
+                <button type="button" onclick="closeLinkManager()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-7 text-xs">
+                <!-- 1. Ссылки на книги -->
+                <div class="space-y-3">
+                    <div data-i18n="lm_sec1" class="font-mono-tech text-xs font-bold text-[#00F5D4] uppercase">1. Ссылки на Книги и Источники (любой URL: облако, сайт, PDF, DOCX, аудио)</div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-slate-400 block mb-1">Preface / Предисловие (URL)</label>
+                            <input type="url" id="inp-book-preface" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#00F5D4]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Book I / Книга I (URL)</label>
+                            <input type="url" id="inp-book-book1" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#00F5D4]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Book II / Книга II (URL)</label>
+                            <input type="url" id="inp-book-book2" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#00F5D4]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Book III / Книга III (URL)</label>
+                            <input type="url" id="inp-book-book3" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#00F5D4]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Full Compendium / Полный Свод (URL)</label>
+                            <input type="url" id="inp-book-fullSwod" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#00F5D4]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Sources Archive / База Источников (URL)</label>
+                            <input type="url" id="inp-book-archiveUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#00F5D4]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Ссылки на приложения -->
+                <div class="space-y-3 pt-4 border-t border-white/10">
+                    <div data-i18n="lm_sec2" class="font-mono-tech text-xs font-bold text-[#FFB703] uppercase">2. Ссылки на Приложения (Web / App Store / Google Play / APK / GitHub)</div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-slate-400 block mb-1">NeuroForge (URL)</label>
+                            <input type="url" id="inp-app-neuroforge" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#FFB703]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">BreathForge (URL)</label>
+                            <input type="url" id="inp-app-breathforge" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#FFB703]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">BodyForge (URL)</label>
+                            <input type="url" id="inp-app-bodyforge" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#FFB703]">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Triad / Триада (URL)</label>
+                            <input type="url" id="inp-app-triada" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none focus:border-[#FFB703]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Профиль автора и Паспорт авторства -->
+                <div class="space-y-3 pt-4 border-t border-white/10">
+                    <div data-i18n="lm_sec3" class="font-mono-tech text-xs font-bold text-indigo-300 uppercase">3. Профиль Автора и Подтверждение Авторства Идеи и Канона</div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-slate-400 block mb-1">Author Name / Имя Автора</label>
+                            <input type="text" id="inp-author-name" placeholder="Автор и Архитектор Канона" class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Role / Роль и титул</label>
+                            <input type="text" id="inp-author-role" placeholder="Исследователь · Первооткрыватель Триады" class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Avatar URL / Фото автора</label>
+                            <input type="url" id="inp-author-avatar" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="text-slate-400 block mb-1">Proof / Registry URL (Подтверждение авторства)</label>
+                            <input type="url" id="inp-author-proofUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="text-slate-400 block mb-1">Priority & Citation Statement / Формула авторства</label>
+                            <input type="text" id="inp-author-authorshipText" placeholder="Первичная фиксация рукописи и архитектуры Триады — 2026 г." class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="text-slate-400 block mb-1">About / О себе и проекте</label>
+                            <textarea id="inp-author-bio" rows="3" class="w-full px-3 py-2 rounded-xl bg-[#07090E] border border-white/15 text-white outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Универсальные карточки каналов автора -->
+                <div class="space-y-3 pt-4 border-t border-white/10">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="lm_sec4" class="font-mono-tech text-xs font-bold text-[#00F5D4] uppercase">4. Универсальные карточки каналов и ресурсов автора</span>
+                        <button type="button" onclick="addAuthorCardRow()" data-i18n="lm_add_card" class="px-3 py-1.5 rounded-xl bg-[#00F5D4]/15 text-[#00F5D4] border border-[#00F5D4]/35 font-mono-tech text-[11px] font-bold">
+                            + Добавить карточку
+                        </button>
+                    </div>
+                    <div id="authorCardsEditorList" class="space-y-2.5"></div>
+                </div>
+
+                <!-- 5. Универсальные карточки донатов и поддержки -->
+                <div class="space-y-3 pt-4 border-t border-white/10">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="lm_sec5" class="font-mono-tech text-xs font-bold text-[#FFB703] uppercase">5. Универсальные карточки донатов и реквизитов</span>
+                        <button type="button" onclick="addDonateCardRow()" data-i18n="lm_add_donate" class="px-3 py-1.5 rounded-xl bg-[#FFB703]/15 text-[#FFB703] border border-[#FFB703]/35 font-mono-tech text-[11px] font-bold">
+                            + Добавить способ поддержки
+                        </button>
+                    </div>
+                    <div id="donateCardsEditorList" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-white/10 bg-[#07090E]/80 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="downloadStandaloneHtml()" data-i18n="lm_dl_html" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-mono-tech text-xs font-bold">
+                        🚀 Скачать готовый index.html (с вашими ссылками)
+                    </button>
+                    <button type="button" onclick="exportPortalConfig()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-mono-tech text-xs">
+                        ↓ JSON
+                    </button>
+                </div>
+                <div class="flex gap-2.5">
+                    <button type="button" onclick="closeLinkManager()" data-i18n="lm_cancel" class="px-4 py-2 rounded-xl bg-white/10 text-slate-300 font-mono-tech text-xs">Отмена</button>
+                    <button type="button" onclick="saveLinkManager()" data-i18n="lm_save" class="px-5 py-2.5 rounded-xl bg-[#00F5D4] text-[#07090E] font-mono-tech text-xs font-bold">
+                        ✓ Сохранить всё
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // СИСТЕМА ДВУЯЗЫЧНОСТИ (RU / EN) И КОНФИГУРАЦИЯ ПОРТАЛА
+    // =========================================================================
+    const STORAGE_KEY = 'triad_canon_portal_universal_v2';
+    const LANG_STORAGE_KEY = 'triad_canon_portal_lang_v1';
+
+    const i18nDict = {
+        ru: {
+            page_title: 'Канон Трёх Истоков и Единого Баланса | Официальный Портал Проекта',
+            brand_title: 'КАНОН ТРЁХ ИСТОКОВ',
+            brand_sub: 'TRIAD CANON // ЕДИНЫЙ БАЛАНС',
+            nav_meaning: 'СМЫСЛ И ПУТЬ',
+            nav_books: 'КНИГИ И ИСТОЧНИКИ',
+            nav_apps: 'ПРИЛОЖЕНИЯ FORGE',
+            nav_author: 'АВТОР И ПАСПОРТ',
+            nav_support: 'ПОДДЕРЖАТЬ',
+            portal_btn_desktop: 'Настроить портал',
+            portal_btn_mobile: 'Пульт',
+            download_btn: 'Скачать ⬇',
+            hero_badge: 'ПРИКЛАДНАЯ ИНЖЕНЕРИЯ ЧЕЛОВЕКА · НАУКА × У-ВЭЙ',
+            hero_title_1: 'Канон Трёх Истоков',
+            hero_title_2: 'и Единого Баланса',
+            hero_desc: 'Трактат и цифровая экосистема, объединяющие точность современной нейробиологии, биофизики и митохондриальной медицины (Ян) с холистической ясностью даосского принципа <strong>У-вэй</strong> (Инь). От выхода из биологического автопилота — к управлению собственным «процентом мощности» и горизонту активной жизни <strong>120–150 лет</strong>.',
+            cta_books: '📖 КНИГИ И ИСТОЧНИКИ',
+            cta_apps: '⚡ СКАЧАТЬ ПРИЛОЖЕНИЯ',
+            cta_support: '💛 Поддержать проект',
+            stat_1_val: '3 Книги',
+            stat_1_lbl: '19 глав трактата',
+            stat_2_val: '4 Модуля',
+            stat_2_lbl: 'Живая лаборатория',
+            stat_3_val: '120–150',
+            stat_3_lbl: 'Лет ясного ресурса',
+            triad_shen_lbl: 'ШЭНЬ · СОЗНАНИЕ',
+            triad_jing_lbl: 'ЦЗИН · ТЕЛО И МОСТЫ',
+            triad_qi_lbl: 'ЦИ · ДЫХАНИЕ',
+            triad_center_lbl: 'Единый Баланс',
+            triad_center_title: 'ТРИАДА',
+            triad_center_sub: 'Телеметрия & Ритм',
+            meaning_badge: 'ФИЛОСОФИЯ И БИОФИЗИКА КАНОНА',
+            meaning_title: 'Зачем создан этот трактат и к чему он ведёт',
+            meaning_desc: 'Большинство людей проживают жизнь в режиме слепого автопилота, тратя природный ресурс без понимания законов системы. Попытка «взломать» организм грубой силой воли оборачивается откатами и выгоранием. Истинный <strong>У-вэй</strong> — это искусство сёрфера на волне: изучение законов потока и переход в роль осознанного рулевого.',
+            stage1_badge: 'ЭТАП I · ИСХОДНАЯ ТОЧКА',
+            stage1_title: 'Слепой дрейф (Власть автопилота)',
+            stage1_desc: 'Человеком управляют древние рефлексы, скачки кортизола, поверхностное дыхание и дофаминовый шум. Энергия утекает через хроническое напряжение и фрагментацию внимания.',
+            stage2_badge: 'ЭТАП II · ПРОБУЖДЕНИЕ',
+            stage2_title: 'Зазор и выравнивание Триады',
+            stage2_desc: 'Включение позиции Наблюдателя, калибровка внутреннего радара (интероцепции) и синхронное укрепление Сознания (Шэнь), Тела (Цзин) и Дыхания (Ци) по Закону бочки Либиха.',
+            stage3_badge: 'ЭТАП III · МАСТЕРСТВО У-ВЭЙ',
+            stage3_title: 'Управление потоком и горизонт 120–150 лет',
+            stage3_desc: 'Осознанное управление «процентом мощности» без разрушения сосуда, волновой ритм Ян–Инь и сохранение ясного ума и прочного тела до эпохи регенеративных биотехнологий.',
+            books_badge: 'БИБЛИОТЕКА ТРАКТАТА · 19 РАЗДЕЛОВ',
+            books_title: 'Книги и Источники Канона',
+            books_desc: 'Универсальные карточки: прикрепите любую ссылку (облако, сайт, PDF, DOCX, аудио или репозиторий) в Пульте Автора.',
+            books_toc_btn: '📑 Полное оглавление (19 гл.)',
+            books_attach_btn: '🔗 Прикрепить ссылки на книги',
+            archive_badge: 'АРХИВ ПЕРВОИСТОЧНИКОВ И СВОДНЫЙ ТОМ ТРАКТАТА',
+            archive_title: 'Полный Свод Знаний и База Исследований',
+            archive_desc: 'Единая точка доступа ко всем 19 разделам, научным обоснованиям и сводной рукописи Канона. Работает с любой внешней ссылкой на облачный диск, сайт или документ.',
+            archive_open_btn: '🌐 Открыть Базу Источников ↗',
+            archive_dl_btn: '⬇ Скачать Полный Том',
+            apps_badge: 'ЖИВАЯ ПРАКТИКА И ТЕЛЕМЕТРИЯ',
+            apps_title: 'Приложения Экосистемы Канона',
+            apps_desc: 'Четыре инструмента для тренировки каждого из Трёх Истоков. Вставьте ссылки на веб-версии, магазины приложений, APK или репозитории — без привязки к одному сервису.',
+            apps_config_btn: '📲 Настроить ссылки приложений',
+            passport_badge: '🛡 ПАСПОРТ АВТОРСТВА',
+            passport_copy_btn: '📋 Скопировать цитату',
+            passport_proof_btn: '🔍 Пруф / Реестр ↗',
+            author_badge: 'ВЕКТОР АВТОРА // О ПРОЕКТЕ И ИДЕЕ',
+            author_headline: 'Соединить строгую науку и живую практику без эзотерического тумана',
+            author_channels_title: 'Официальные каналы, ресурсы и ссылки автора',
+            author_add_btn: '+ Добавить / изменить',
+            support_badge: 'ЭНЕРГООБМЕН И РАЗВИТИЕ ЭКОСИСТЕМЫ',
+            support_title: 'Поддержать Автора и Развитие Канона',
+            support_desc: 'Универсальные карточки поддержки: подходят под любую платёжную ссылку (Boosty, Patreon, Tribute, DonationAlerts, банковская карта, перевод по номеру или крипто-кошелёк).',
+            support_config_btn: '💳 Настроить карточки донатов',
+            footer_copy: '© 2026 КАНОН ТРЁХ ИСТОКОВ И ЕДИНОГО БАЛАНСА · TRIAD CANON',
+            footer_books: 'Книги',
+            footer_apps: 'Приложения',
+            footer_author: 'Автор',
+            footer_donate: 'Донаты',
+            footer_studio: 'Пульт портала',
+            modal_action_btn: 'Скачать / Перейти ↗',
+            modal_close_btn: 'Закрыть',
+            toc_sub: 'ПОЛНАЯ СТРУКТУРА ТРАКТАТА (19 РАЗДЕЛОВ)',
+            toc_title: 'Оглавление: Канон Трёх Истоков и Единого Баланса',
+            book_preview_btn: '📖 Содержание и суть',
+            book_open_btn: '⬇ Скачать / Открыть файл ↗',
+            book_dl_txt_btn: '⬇ Скачать обзор (.TXT)',
+            app_open_btn: '🚀 Открыть / Скачать приложение ↗',
+            app_attach_btn: '🔗 Прикрепить ссылку (Пульт Автора)',
+            card_open_btn: 'Перейти по ссылке ↗',
+            card_setup_btn: 'Указать ссылку в Пульте',
+            donate_setup_btn: '🔗 Настроить в Пульте Автора',
+            donate_copy_default: 'Скопировать реквизиты',
+            donate_open_default: 'Перейти ↗',
+            lm_badge: 'ПУЛЬТ АВТОРА // УНИВЕРСАЛЬНЫЙ КОНСТРУКТОР ССЫЛОК И КАРТОЧЕК',
+            lm_title: 'Настройка книг, приложений, подтверждения авторства и донатов',
+            lm_sec1: '1. Ссылки на Книги и Источники (любой URL: облако, сайт, PDF, DOCX, аудио)',
+            lm_sec2: '2. Ссылки на Приложения (Web / App Store / Google Play / APK / GitHub)',
+            lm_sec3: '3. Профиль Автора и Подтверждение Авторства Идеи и Канона',
+            lm_sec4: '4. Универсальные карточки каналов и ресурсов автора',
+            lm_sec5: '5. Универсальные карточки донатов и реквизитов',
+            lm_add_card: '+ Добавить карточку',
+            lm_add_donate: '+ Добавить способ поддержки',
+            lm_dl_html: '🚀 Скачать готовый index.html (с вашими ссылками)',
+            lm_cancel: 'Отмена',
+            lm_save: '✓ Сохранить всё',
+            toast_lang: 'Язык интерфейса: Русский 🇷🇺'
+        },
+        en: {
+            page_title: 'Canon of the Three Origins and Unified Balance | Official Project Portal',
+            brand_title: 'TRIAD CANON',
+            brand_sub: 'THREE ORIGINS // UNIFIED BALANCE',
+            nav_meaning: 'MEANING & PATH',
+            nav_books: 'BOOKS & SOURCES',
+            nav_apps: 'FORGE APPS',
+            nav_author: 'AUTHOR & PROOF',
+            nav_support: 'SUPPORT',
+            portal_btn_desktop: 'Portal Studio',
+            portal_btn_mobile: 'Studio',
+            download_btn: 'Get Apps ⬇',
+            hero_badge: 'APPLIED HUMAN ENGINEERING · SCIENCE × WU WEI',
+            hero_title_1: 'Canon of the Three Origins',
+            hero_title_2: 'and Unified Balance',
+            hero_desc: 'A treatise and digital ecosystem bridging the precision of modern neuroscience, biophysics, and mitochondrial medicine (Yang) with the holistic clarity of the Taoist principle of <strong>Wu Wei</strong> (Yin). Moving from biological autopilot to mastering your own "power percentage" and a <strong>120–150 year</strong> active life horizon.',
+            cta_books: '📖 BOOKS & SOURCES',
+            cta_apps: '⚡ DOWNLOAD APPS',
+            cta_support: '💛 Support the Project',
+            stat_1_val: '3 Books',
+            stat_1_lbl: '19 treatise sections',
+            stat_2_val: '4 Modules',
+            stat_2_lbl: 'Living laboratory',
+            stat_3_val: '120–150',
+            stat_3_lbl: 'Years of lucid vitality',
+            triad_shen_lbl: 'SHEN · MIND & AWARENESS',
+            triad_jing_lbl: 'JING · BODY & BRIDGES',
+            triad_qi_lbl: 'QI · BREATH & RHYTHM',
+            triad_center_lbl: 'Unified Balance',
+            triad_center_title: 'TRIAD',
+            triad_center_sub: 'Telemetry & Rhythm',
+            meaning_badge: 'PHILOSOPHY & BIOPHYSICS OF THE CANON',
+            meaning_title: 'Why this treatise exists and where it leads',
+            meaning_desc: 'Most people live on blind autopilot, burning through their natural reserves without understanding the laws of their own system. Trying to "hack" the body through brute willpower leads to backlash and burnout. True <strong>Wu Wei</strong> is the art of a surfer riding a wave: mastering the laws of the current and stepping into the role of a conscious helmsman.',
+            stage1_badge: 'STAGE I · STARTING POINT',
+            stage1_title: 'Blind Drift (Rule of Autopilot)',
+            stage1_desc: 'Ancient survival reflexes, cortisol spikes, shallow breathing, and dopamine noise steer the organism. Energy leaks away through chronic tension and fragmented attention.',
+            stage2_badge: 'STAGE II · AWAKENING',
+            stage2_title: 'The Gap & Triad Alignment',
+            stage2_desc: 'Activating the Observer stance, calibrating internal interoception, and synchronously strengthening Mind (Shen), Body (Jing), and Breath (Qi) via Liebig’s Law of the Minimum.',
+            stage3_badge: 'STAGE III · WU WEI MASTERY',
+            stage3_title: 'Flow Steering & 120–150 Year Horizon',
+            stage3_desc: 'Conscious control over your "power percentage" without damaging the vessel, balanced Yang–Yin waves, and preserving a lucid mind and resilient body into the era of regenerative biotech.',
+            books_badge: 'TREATISE LIBRARY · 19 SECTIONS',
+            books_title: 'Books & Sources of the Canon',
+            books_desc: 'Universal resource cards: attach any link (cloud drive, website, PDF, DOCX, audio, or repository) in the Author Studio.',
+            books_toc_btn: '📑 Full Table of Contents (19 ch.)',
+            books_attach_btn: '🔗 Attach Book Links',
+            archive_badge: 'PRIMARY SOURCES ARCHIVE & COMPLETE COMPENDIUM',
+            archive_title: 'Complete Compendium & Research Base',
+            archive_desc: 'A single access point to all 19 sections, scientific foundations, and the unified manuscript of the Canon. Works with any external cloud, web, or document link.',
+            archive_open_btn: '🌐 Open Sources Base ↗',
+            archive_dl_btn: '⬇ Download Full Volume',
+            apps_badge: 'LIVING PRACTICE & TELEMETRY',
+            apps_title: 'Apps of the Canon Ecosystem',
+            apps_desc: 'Four dedicated instruments to train each of the Three Origins. Add links to web apps, app stores, APKs, or repositories without lock-in to a single platform.',
+            apps_config_btn: '📲 Configure App Links',
+            passport_badge: '🛡 AUTHORSHIP PASSPORT',
+            passport_copy_btn: '📋 Copy Citation',
+            passport_proof_btn: '🔍 Proof / Registry ↗',
+            author_badge: 'AUTHOR VECTOR // ABOUT THE PROJECT & IDEA',
+            author_headline: 'Uniting rigorous science and living practice without esoteric fog',
+            author_channels_title: 'Official channels, resources & author links',
+            author_add_btn: '+ Add / edit',
+            support_badge: 'ENERGY EXCHANGE & ECOSYSTEM GROWTH',
+            support_title: 'Support the Author & Canon Development',
+            support_desc: 'Universal support cards: compatible with any payment link (Boosty, Patreon, Tribute, DonationAlerts, bank card, transfer details, or crypto wallet).',
+            support_config_btn: '💳 Configure Support Cards',
+            footer_copy: '© 2026 CANON OF THE THREE ORIGINS AND UNIFIED BALANCE · TRIAD CANON',
+            footer_books: 'Books',
+            footer_apps: 'Apps',
+            footer_author: 'Author',
+            footer_donate: 'Support',
+            footer_studio: 'Portal Studio',
+            modal_action_btn: 'Download / Open ↗',
+            modal_close_btn: 'Close',
+            toc_sub: 'COMPLETE TREATISE ARCHITECTURE (19 SECTIONS)',
+            toc_title: 'Table of Contents: Canon of the Three Origins & Unified Balance',
+            book_preview_btn: '📖 Contents & Core Thesis',
+            book_open_btn: '⬇ Download / Open File ↗',
+            book_dl_txt_btn: '⬇ Download Overview (.TXT)',
+            app_open_btn: '🚀 Open / Download App ↗',
+            app_attach_btn: '🔗 Attach Link (Author Studio)',
+            card_open_btn: 'Open Link ↗',
+            card_setup_btn: 'Set Link in Studio',
+            donate_setup_btn: '🔗 Configure in Author Studio',
+            donate_copy_default: 'Copy Details',
+            donate_open_default: 'Proceed ↗',
+            lm_badge: 'AUTHOR STUDIO // UNIVERSAL LINK & CARD BUILDER',
+            lm_title: 'Configure books, apps, authorship proof & support cards',
+            lm_sec1: '1. Book & Source Links (any URL: cloud, web, PDF, DOCX, audio)',
+            lm_sec2: '2. Application Links (Web / App Store / Google Play / APK / GitHub)',
+            lm_sec3: '3. Author Profile & Authorship Priority Passport',
+            lm_sec4: '4. Universal Author Channels & Resource Cards',
+            lm_sec5: '5. Universal Donation & Support Cards',
+            lm_add_card: '+ Add Card',
+            lm_add_donate: '+ Add Support Method',
+            lm_dl_html: '🚀 Download Standalone index.html (with your links)',
+            lm_cancel: 'Cancel',
+            lm_save: '✓ Save All',
+            toast_lang: 'Interface language: English 🇬🇧'
+        }
+    };
+
+    function getCurrentLang() {
+        try {
+            const saved = localStorage.getItem(LANG_STORAGE_KEY);
+            if (saved === 'en' || saved === 'ru') return saved;
+            const attr = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+            return attr.startsWith('en') ? 'en' : 'ru';
+        } catch (e) {
+            return 'ru';
+        }
+    }
+
+    function updateLangSwitcherUI(lang) {
+        const btnRu = document.getElementById('langBtnRu');
+        const btnEn = document.getElementById('langBtnEn');
+        const activeCls = ['bg-[#00F5D4]', 'text-[#07090E]'];
+        const inactiveCls = ['text-slate-300', 'hover:text-white'];
+
+        if (btnRu && btnEn) {
+            if (lang === 'en') {
+                btnEn.classList.add(...activeCls);
+                btnEn.classList.remove(...inactiveCls);
+                btnRu.classList.remove(...activeCls);
+                btnRu.classList.add(...inactiveCls);
+            } else {
+                btnRu.classList.add(...activeCls);
+                btnRu.classList.remove(...inactiveCls);
+                btnEn.classList.remove(...activeCls);
+                btnEn.classList.add(...inactiveCls);
+            }
+        }
+    }
+
+    function applyTranslations(lang) {
+        const dict = i18nDict[lang] || i18nDict.ru;
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (key && dict[key] !== undefined) {
+                el.textContent = dict[key];
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-html');
+            if (key && dict[key] !== undefined) {
+                el.innerHTML = dict[key];
+            }
+        });
+
+        updateLangSwitcherUI(lang);
+    }
+
+    function setLanguage(lang, silent = false) {
+        const nextLang = lang === 'en' ? 'en' : 'ru';
+        try {
+            localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+        } catch (e) {}
+        document.documentElement.setAttribute('lang', nextLang);
+        applyTranslations(nextLang);
+        renderPortal();
+        if (!silent) {
+            const dict = i18nDict[nextLang] || i18nDict.ru;
+            showToast(dict.toast_lang);
+        }
+    }
+
+    function toggleLanguage() {
+        setLanguage(getCurrentLang() === 'ru' ? 'en' : 'ru', false);
+    }
+
+    window.setLanguage = setLanguage;
+    window.toggleLanguage = toggleLanguage;
+    window.getCurrentLang = getCurrentLang;
+
+    const defaultConfig = {
+        books: {
+            preface: '',
+            book1: '',
+            book2: '',
+            book3: '',
+            fullSwod: '',
+            archiveUrl: ''
+        },
+        apps: {
+            neuroforge: '',
+            breathforge: '',
+            bodyforge: '',
+            triada: ''
+        },
+        author: {
+            name: 'Автор и Архитектор Канона',
+            nameEn: 'Author & Architect of the Canon',
+            role: 'Исследователь · Первооткрыватель Триады',
+            roleEn: 'Researcher · Originator of the Triad System',
+            avatar: '',
+            proofUrl: '',
+            authorshipText: 'Оригинальная система «Канон Трёх Истоков и Единого Баланса (Triad Canon)», концепция синтеза Науки (Ян) и У-вэй (Инь) и архитектура экосистемы FORGE. Приоритет идеи и текстов зафиксирован автором.',
+            authorshipTextEn: 'Original system "Canon of the Three Origins and Unified Balance (Triad Canon)", synthesis of Science (Yang) & Wu Wei (Yin), and the FORGE ecosystem architecture. Authorship priority recorded by the creator.',
+            bio: 'Этот проект родился из личного поиска: как перестать быть заложником автоматических реакций, сохранить ясность ума, прочность сосудов и высокий энергетический ресурс на десятилетия вперёд. Каждый протокол в Каноне проверен на стыке нейробиологии, биофизики и личной телеметрии — чтобы любой человек мог взять в руки понятную карту, измеримые приборы и пройти путь от слепого дрейфа к роли рулевого своей реальности.',
+            bioEn: 'This project was born from a personal quest: how to break free from automatic survival reactions, preserve mental clarity, vascular resilience, and high energy reserves for decades ahead. Every protocol in the Canon is tested at the intersection of neuroscience, biophysics, and personal telemetry—giving anyone a clear map and measurable instruments to move from blind drift to steering their own reality.'
+        },
+        authorCards: [
+            {
+                id: 'ac1',
+                icon: '✈',
+                badge: 'КАНАЛ АВТОРА',
+                badgeEn: 'AUTHOR CHANNEL',
+                title: 'Основной блог / Telegram',
+                titleEn: 'Main Blog / Telegram',
+                desc: 'Заметки о разработке Канона, новые главы и живые разборы.',
+                descEn: 'Notes on Canon development, new chapters, and live breakdowns.',
+                url: ''
+            },
+            {
+                id: 'ac2',
+                icon: '🛡',
+                badge: 'АВТОРСКОЕ ПРАВО',
+                badgeEn: 'PRIORITY PROOF',
+                title: 'Подтверждение приоритета',
+                titleEn: 'Authorship Priority Record',
+                desc: 'Публичная фиксация даты создания, репозитория или свидетельства.',
+                descEn: 'Public timestamped record of creation, repository, or certificate.',
+                url: ''
+            },
+            {
+                id: 'ac3',
+                icon: '✉',
+                badge: 'ПРЯМАЯ СВЯЗЬ',
+                badgeEn: 'DIRECT CONTACT',
+                title: 'Контакт для сотрудничества',
+                titleEn: 'Collaboration & Contact',
+                desc: 'Вопросы, предложения, совместные исследования и обратная связь.',
+                descEn: 'Questions, proposals, joint research, and reader feedback.',
+                url: ''
+            }
+        ],
+        donateCards: [
+            {
+                id: 'dc1',
+                icon: '⚡',
+                badge: 'БЫСТРЫЙ ДОНАТ',
+                badgeEn: 'ONE-TIME SUPPORT',
+                title: 'Поддержать выход новых глав',
+                titleEn: 'Support New Chapters',
+                desc: 'Любая комфортная сумма на развитие трактата и бесплатных инструментов.',
+                descEn: 'Any contribution toward expanding the treatise and open tools.',
+                value: '',
+                actionLabel: 'Перейти к поддержке ↗',
+                actionLabelEn: 'Support Now ↗'
+            },
+            {
+                id: 'dc2',
+                icon: '💎',
+                badge: 'РЕГУЛЯРНАЯ ПОДДЕРЖКА',
+                badgeEn: 'ECOSYSTEM PATRON',
+                title: 'Стать патроном экосистемы',
+                titleEn: 'Become a Patron',
+                desc: 'Подписка на развитие NeuroForge, BreathForge, BodyForge и Триады.',
+                descEn: 'Ongoing support for NeuroForge, BreathForge, BodyForge & Triad.',
+                value: '',
+                actionLabel: 'Оформить поддержку ↗',
+                actionLabelEn: 'Join Support ↗'
+            },
+            {
+                id: 'dc3',
+                icon: '🔑',
+                badge: 'ПРЯМОЙ ПЕРЕВОД / КОШЕЛЁК',
+                badgeEn: 'DIRECT TRANSFER / WALLET',
+                title: 'Прямые реквизиты автора',
+                titleEn: 'Direct Author Details',
+                desc: 'Универсальный слот: ссылка на перевод или номер кошелька / карты.',
+                descEn: 'Universal slot: payment link or wallet / card details.',
+                value: '',
+                actionLabel: 'Открыть / Скопировать',
+                actionLabelEn: 'Open / Copy'
+            }
+        ]
+    };
+
+    function getConfig() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return JSON.parse(JSON.stringify(defaultConfig));
+            const parsed = JSON.parse(raw);
+            return {
+                books: { ...defaultConfig.books, ...(parsed.books || {}) },
+                apps: { ...defaultConfig.apps, ...(parsed.apps || {}) },
+                author: { ...defaultConfig.author, ...(parsed.author || {}) },
+                authorCards: Array.isArray(parsed.authorCards) ? parsed.authorCards : JSON.parse(JSON.stringify(defaultConfig.authorCards)),
+                donateCards: Array.isArray(parsed.donateCards) ? parsed.donateCards : JSON.parse(JSON.stringify(defaultConfig.donateCards))
+            };
+        } catch (e) {
+            return JSON.parse(JSON.stringify(defaultConfig));
+        }
+    }
+
+    function saveConfig(cfg) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function isHttpUrl(val) {
+        return /^https?:\/\//i.test(String(val || '').trim());
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        const txt = document.getElementById('toastText');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove('translate-y-24', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('translate-y-24', 'opacity-0'), 3200);
+    }
+
+    function copyTextUniversal(text, successMessage) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast(successMessage || 'Copied / Скопировано');
+        } catch (e) {
+            showToast('Copy failed / Не удалось скопировать');
+        }
+        document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // КАТАЛОГ КНИГ (RU + EN)
+    // =========================================================================
+    const booksCatalog = [
+        {
+            id: 'preface',
+            badge: { ru: 'ВВОДНАЯ ЧАСТЬ', en: 'PREFACE' },
+            accent: '#94A3B8',
+            title: { ru: 'Предисловие: Закон Потока и У-вэй', en: 'Preface: Law of Flow & Wu Wei' },
+            meta: { ru: 'Манифест + 2 раздела', en: 'Manifesto + 2 sections' },
+            desc: {
+                ru: 'Союз Науки (Ян) и Даосизма (Инь). Снятие мифа о пассивности У-вэй и карта трёх этапов пути от слепого дрейфа к рулю.',
+                en: 'Union of Science (Yang) and Taoism (Yin). Dispelling the myth of passive Wu Wei and mapping the three stages from blind drift to steering.'
+            },
+            artSvg: `<svg viewBox="0 0 240 120" class="w-full h-28"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818CF8" stop-opacity="0.3"/><stop offset="100%" stop-color="#00F5D4" stop-opacity="0.2"/></linearGradient></defs><rect width="240" height="120" fill="url(#g0)"/><path d="M20 75 Q70 30 120 60 T220 45" fill="none" stroke="#00F5D4" stroke-width="2.5"/><circle cx="120" cy="60" r="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5"/><circle cx="120" cy="60" r="5" fill="#FFB703"/></svg>`,
+            summary: {
+                ru: `ПРЕДИСЛОВИЕ. ИСКУССТВО БЫТЬ РУЛЁМ: ЗАКОН ПОТОКА И ПРИНЦИП У-ВЭЙ\n\n• Два крыла знания: Наука (Ян — точность измерений) и Даосизм (Инь — целостность восприятия).\n• Истинный смысл У-вэй: не лень и не плытие по течению, а высшее искусство управления потоком без насилия над биологией.\n• Три этапа пути: Слепой дрейф → Пробуждение и борьба → Осознанное управление потоком.`,
+                en: `PREFACE. THE ART OF STEERING: LAW OF FLOW & WU WEI\n\n• Two wings of knowledge: Science (Yang — precision of measurement) and Taoism (Yin — holistic clarity).\n• True meaning of Wu Wei: not laziness or passive drifting, but the highest art of steering the current without forcing biology.\n• Three stages of the path: Blind drift → Awakening & struggle → Conscious flow mastery.`
+            }
+        },
+        {
+            id: 'book1',
+            badge: { ru: 'КНИГА I · ТЕОРИЯ', en: 'BOOK I · THEORY' },
+            accent: '#818CF8',
+            title: { ru: 'Архитектура Трёх Истоков', en: 'Architecture of the Three Origins' },
+            meta: { ru: 'Главы 1–5', en: 'Chapters 1–5' },
+            desc: {
+                ru: 'Устройство Сознания (Шэнь), Тела (Цзин) и Дыхания (Ци), Закон Симметрии (бочка Либиха), гормезис и перекрытие утечек.',
+                en: 'Mechanics of Mind (Shen), Body (Jing), and Breath (Qi), Law of Symmetry (Liebig’s Barrel), hormesis, and sealing energy leaks.'
+            },
+            artSvg: `<svg viewBox="0 0 240 120" class="w-full h-28"><rect width="240" height="120" fill="rgba(129,140,248,0.12)"/><polygon points="120,18 178,100 62,100" fill="none" stroke="#818CF8" stroke-width="2"/><circle cx="120" cy="18" r="5" fill="#818CF8"/><circle cx="178" cy="100" r="5" fill="#00F5D4"/><circle cx="62" cy="100" r="5" fill="#FFB703"/><circle cx="120" cy="68" r="14" stroke="#00F5D4" stroke-width="1.5" fill="none"/></svg>`,
+            summary: {
+                ru: `КНИГА I. АРХИТЕКТУРА ТРЁХ ИСТОКОВ\n\n• Глава 1. Исток Сознания (Шэнь): префронтальная кора, правило Хебба, миелинизация и когнитивные ловушки.\n• Глава 2. Исток Тела (Цзин): материальный сосуд, митохондрии, капиллярная сеть и BDNF.\n• Глава 3. Исток Дыхания (Ци): эффект Вериго — Бора, блуждающий нерв и регулятор «процента мощности».\n• Глава 4. Закон Симметрии (бочка Либиха) и обход биологического плато.\n• Глава 5. Закон Потока, перекрытие утечек и математика гормезиса.`,
+                en: `BOOK I. ARCHITECTURE OF THE THREE ORIGINS\n\n• Chapter 1. Origin of Mind (Shen): prefrontal cortex, Hebb’s rule, myelination, and cognitive traps.\n• Chapter 2. Origin of Body (Jing): material vessel, mitochondria, capillary network, and BDNF.\n• Chapter 3. Origin of Breath (Qi): Bohr–Verigo effect, vagus nerve, and the "power percentage" regulator.\n• Chapter 4. Law of Symmetry (Liebig’s Barrel) and bypassing biological plateaus.\n• Chapter 5. Law of Flow, sealing energy leaks, and the mathematics of hormesis.`
+            }
+        },
+        {
+            id: 'book2',
+            badge: { ru: 'КНИГА II · СТРАТЕГИЯ', en: 'BOOK II · STRATEGY' },
+            accent: '#FFB703',
+            title: { ru: 'Ступени Восхождения', en: 'Stages of Ascension' },
+            meta: { ru: 'Главы 1–4 (Уровни 1–5)', en: 'Chapters 1–4 (Levels 1–5)' },
+            desc: {
+                ru: 'Вертикальная карта эволюции: от выхода из автопилота (Уровень 1) и разгона КПД до горизонта 120–150 лет и перековки сосуда.',
+                en: 'Vertical roadmap of human evolution: from exiting autopilot (Level 1) and boosting Triad efficiency to the 120–150 year horizon and vessel reforging.'
+            },
+            artSvg: `<svg viewBox="0 0 240 120" class="w-full h-28"><rect width="240" height="120" fill="rgba(255,183,3,0.10)"/><polyline points="35,98 75,98 75,78 115,78 115,58 155,58 155,38 205,38" fill="none" stroke="#FFB703" stroke-width="2.5"/><circle cx="205" cy="38" r="7" fill="#00F5D4"/></svg>`,
+            summary: {
+                ru: `КНИГА II. СТУПЕНИ ВОСХОЖДЕНИЯ\n\n• Глава 1. Уровень Первый: Пробуждение, создание зазора и выход из автопилота.\n• Глава 2. Уровень Второй: Закладка фундамента и синхронный разгон КПД Триады.\n• Глава 3. Уровень Третий: Точка перехода и горизонт 120–150 лет в ясном уме.\n• Глава 4. Легендарные уровни (4 и 5): Перековка сосуда и интеграция с регенеративной медициной.`,
+                en: `BOOK II. STAGES OF ASCENSION\n\n• Chapter 1. Level One: Awakening, creating the stimulus-response gap, and exiting autopilot.\n• Chapter 2. Level Two: Building the foundation and synchronous Triad efficiency scaling.\n• Chapter 3. Level Three: Phase transition and the 120–150 year lucid longevity horizon.\n• Chapter 4. Legendary Levels (4 & 5): Reforging the vessel and integration with regenerative medicine.`
+            }
+        },
+        {
+            id: 'book3',
+            badge: { ru: 'КНИГА III · ПРАКТИКА', en: 'BOOK III · PRACTICE' },
+            accent: '#00F5D4',
+            title: { ru: 'Полный Практический Свод', en: 'Complete Practical Compendium' },
+            meta: { ru: 'Главы 1–7 + Телеметрия', en: 'Chapters 1–7 + Telemetry' },
+            desc: {
+                ru: 'Тренировки тела, мосты Тело ↔ Мозг, 7 семейств дыхания, когнитивные протоколы, архитектура сна и Бортовой Журнал.',
+                en: 'Body engineering, Body ↔ Brain bridges, 7 breathing families, cognitive protocols, sleep architecture, and the Telemetry Logbook.'
+            },
+            artSvg: `<svg viewBox="0 0 240 120" class="w-full h-28"><rect width="240" height="120" fill="rgba(0,245,212,0.10)"/><circle cx="70" cy="60" r="26" fill="none" stroke="#00F5D4" stroke-width="2"/><circle cx="120" cy="60" r="26" fill="none" stroke="#818CF8" stroke-width="2"/><circle cx="170" cy="60" r="26" fill="none" stroke="#FFB703" stroke-width="2"/></svg>`,
+            summary: {
+                ru: `КНИГА III. ПОЛНЫЙ ПРАКТИЧЕСКИЙ СВОД\n\n• Главы 1–3: Универсальная и Точечная база тела + Связующие мосты Тело ↔ Мозг.\n• Глава 4: Полная энциклопедия дыхания (7 семейств и ступенчатое освоение).\n• Глава 5: Модуль Сознания (Шэнь), позиция Наблюдателя и NeuroForge.\n• Глава 6: Топливо, нутриенты и архитектура ночного ремонта (Сон).\n• Глава 7: Конструктор программ и Бортовой Журнал Телеметрии.`,
+                en: `BOOK III. COMPLETE PRACTICAL COMPENDIUM\n\n• Chapters 1–3: Universal & Targeted body base + Body ↔ Brain connecting bridges.\n• Chapter 4: Complete encyclopedia of breathwork (7 families and staged progression).\n• Chapter 5: Mind Module (Shen), Observer stance, and NeuroForge.\n• Chapter 6: Fuel, nutrients, and night-repair architecture (Sleep).\n• Chapter 7: Program Builder and Telemetry Logbook.`
+            }
+        }
+    ];
+
+    // =========================================================================
+    // КАТАЛОГ ПРИЛОЖЕНИЙ (RU + EN)
+    // =========================================================================
+    const appsCatalog = [
+        {
+            id: 'neuroforge',
+            anchor: 'app-neuroforge',
+            badge: { ru: 'ИСТОК ШЭНЬ · СОЗНАНИЕ', en: 'ORIGIN SHEN · MIND & FOCUS' },
+            badgeColor: 'text-indigo-300 border-indigo-400/40 bg-indigo-500/10',
+            title: { ru: 'NeuroForge — Лаборатория Ума и Фокуса', en: 'NeuroForge — Mind & Focus Laboratory' },
+            subtitle: {
+                ru: '16 когнитивных модулей · Таблицы Шульте · Dual N-Back · Стресс-щит',
+                en: '16 cognitive modules · Schulte Tables · Dual N-Back · Stress Shield'
+            },
+            desc: {
+                ru: 'Полноценный тренажёр префронтальной коры: рабочая память, периферическое зрение, тормозной контроль импульсов, скорость реакции в мс, когнитивный радар 6 осей и PVT-чек ЦНС.',
+                en: 'Comprehensive prefrontal cortex trainer: working memory, peripheral vision, inhibitory impulse control, reaction speed in ms, 6-axis cognitive radar, and CNS PVT check.'
+            },
+            bookRef: { ru: 'Опора: Книга I (Гл. 1) и Книга III (Гл. 5)', en: 'Foundation: Book I (Ch. 1) & Book III (Ch. 5)' },
+            artSvg: `<svg viewBox="0 0 360 130" class="w-full h-32"><rect width="360" height="130" fill="rgba(129,140,248,0.10)"/><g stroke="#818CF8" stroke-width="1.5" fill="none"><polygon points="180,20 225,45 225,85 180,110 135,85 135,45"/><polygon points="180,35 210,52 210,78 180,95 150,78 150,52" stroke="#00F5D4"/><line x1="180" y1="20" x2="180" y2="110" stroke-opacity="0.35"/><line x1="135" y1="45" x2="225" y2="85" stroke-opacity="0.35"/><line x1="225" y1="45" x2="135" y2="85" stroke-opacity="0.35"/></g><circle cx="180" cy="65" r="5" fill="#00F5D4"/></svg>`
+        },
+        {
+            id: 'breathforge',
+            anchor: 'app-breathforge',
+            badge: { ru: 'ИСТОК ЦИ · ДЫХАНИЕ', en: 'ORIGIN QI · BREATH & RHYTHM' },
+            badgeColor: 'text-[#00F5D4] border-[#00F5D4]/40 bg-[#00F5D4]/10',
+            title: { ru: 'BreathForge — Лаборатория Дыхания и Ритма', en: 'BreathForge — Breath & Rhythm Laboratory' },
+            subtitle: {
+                ru: '7 семейств дыхания · Живая био-сфера · Настройка под себя',
+                en: '7 breathing families · Living bio-sphere · Custom rhythm tuning'
+            },
+            desc: {
+                ru: 'Практический пульт управления вегетативной нервной системой: квадратное дыхание, физиологический вздох, вечерний тормоз 4-4-8, ступенчатые задержки CO₂ (эффект Вериго — Бора) и точные ползунки ритма.',
+                en: 'Practical autonomic nervous system console: box breathing, physiological sigh, evening 4-4-8 brake, staged CO₂ holds (Bohr–Verigo effect), and precision rhythm sliders.'
+            },
+            bookRef: { ru: 'Опора: Книга I (Гл. 3) и Книга III (Гл. 4)', en: 'Foundation: Book I (Ch. 3) & Book III (Ch. 4)' },
+            artSvg: `<svg viewBox="0 0 360 130" class="w-full h-32"><rect width="360" height="130" fill="rgba(0,245,212,0.09)"/><circle cx="180" cy="65" r="44" fill="none" stroke="#00F5D4" stroke-opacity="0.25" stroke-width="1.5"/><circle cx="180" cy="65" r="30" fill="rgba(0,245,212,0.12)" stroke="#00F5D4" stroke-width="2"/><path d="M40 65 Q110 25 180 65 T320 65" fill="none" stroke="#FFB703" stroke-width="1.5" stroke-dasharray="4 3"/></svg>`
+        },
+        {
+            id: 'bodyforge',
+            anchor: 'app-bodyforge',
+            badge: { ru: 'ИСТОК ЦЗИН · ТЕЛО И МОСТЫ', en: 'ORIGIN JING · BODY & BRIDGES' },
+            badgeColor: 'text-[#FFB703] border-[#FFB703]/40 bg-[#FFB703]/10',
+            title: { ru: 'BodyForge — Инженерия Тела и Мостов', en: 'BodyForge — Body & Bridges Engineering' },
+            subtitle: {
+                ru: 'Универсальная база · Ткани и связки · Мосты Тело ↔ Мозг',
+                en: 'Universal base · Tendons & tissues · Body ↔ Brain bridges'
+            },
+            desc: {
+                ru: 'Библиотека протоколов с биомеханикой, таймером статики и подходов: кардио Зоны 2 для капилляров, укрепление сухожилий по закону гетерохронности, BDNF-разгон перед работой ума и дыхательный цилиндр 360°.',
+                en: 'Protocol library with biomechanics, isometric & set timers: Zone 2 cardio for capillaries, heterochronic tendon reinforcement, pre-focus BDNF priming, and 360° breathing cylinder.'
+            },
+            bookRef: { ru: 'Опора: Книга I (Гл. 2) и Книга III (Гл. 1–3)', en: 'Foundation: Book I (Ch. 2) & Book III (Ch. 1–3)' },
+            artSvg: `<svg viewBox="0 0 360 130" class="w-full h-32"><rect width="360" height="130" fill="rgba(255,183,3,0.09)"/><path d="M70 95 L130 40 L180 75 L230 35 L290 90" fill="none" stroke="#FFB703" stroke-width="2.5"/><circle cx="130" cy="40" r="6" fill="#00F5D4"/><circle cx="180" cy="75" r="6" fill="#FFFFFF"/><circle cx="230" cy="35" r="6" fill="#00F5D4"/></svg>`
+        },
+        {
+            id: 'triada',
+            anchor: 'app-triada',
+            badge: { ru: 'СВОДНЫЙ ПУЛЬТ · БАЛАНС И ТЕЛЕМЕТРИЯ', en: 'UNIFIED HUB · BALANCE & TELEMETRY' },
+            badgeColor: 'text-white border-white/30 bg-white/10',
+            title: { ru: 'Триада — Баланс, Телеметрия и Фиксатор', en: 'Triad — Balance, Telemetry & Observer Log' },
+            subtitle: {
+                ru: 'Закон Бочки Либиха · 6 маркеров недели · Авто-дневник',
+                en: 'Liebig’s Barrel Law · 6 weekly markers · Auto-journal'
+            },
+            desc: {
+                ru: 'Главный центр управления: отслеживает симметрию Шэнь, Ци и Цзин, подсказывает слабое звено, хранит 6 маркеров здоровья (пульс покоя, HRV, контрольную паузу, индекс NeuroForge, сон) и заметки Наблюдателя.',
+                en: 'Central command hub: tracks symmetry across Shen, Qi, and Jing, flags the weakest link, stores 6 weekly biomarkers (RHR, HRV, Control Pause, NeuroForge index, sleep) and Observer notes.'
+            },
+            bookRef: { ru: 'Опора: Книга I (Гл. 4) и Книга III (Гл. 6–7)', en: 'Foundation: Book I (Ch. 4) & Book III (Ch. 6–7)' },
+            artSvg: `<svg viewBox="0 0 360 130" class="w-full h-32"><rect width="360" height="130" fill="rgba(255,255,255,0.05)"/><rect x="95" y="35" width="36" height="65" rx="6" fill="#818CF8" fill-opacity="0.75"/><rect x="162" y="25" width="36" height="75" rx="6" fill="#00F5D4" fill-opacity="0.85"/><rect x="229" y="45" width="36" height="55" rx="6" fill="#FFB703" fill-opacity="0.85"/><line x1="75" y1="45" x2="285" y2="45" stroke="#FF3B5C" stroke-width="1.5" stroke-dasharray="4 3"/></svg>`
+        }
+    ];
+
+    // =========================================================================
+    // ОТРИСОВКА ВСЕХ КАРТОЧЕК ПОРТАЛА (С УЧЁТОМ ВЫБРАННОГО ЯЗЫКА)
+    // =========================================================================
+    function renderPortal() {
+        const cfg = getConfig();
+        const lang = getCurrentLang();
+        const dict = i18nDict[lang] || i18nDict.ru;
+
+        // 1. Книги
+        const booksGrid = document.getElementById('booksCardsGrid');
+        if (booksGrid) {
+            booksGrid.innerHTML = booksCatalog.map(b => {
+                const hasUrl = Boolean(cfg.books[b.id]);
+                return `
+                    <article class="portal-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="visual-banner-art border-b border-white/10">
+                                ${b.artSvg}
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#07090E]/85 border border-white/15 font-mono-tech text-[10px]" style="color:${b.accent}">
+                                    ${b.badge[lang]}
+                                </span>
+                                <span class="absolute bottom-2.5 right-3 font-mono-tech text-[10px] text-slate-300 bg-[#07090E]/80 px-2 py-0.5 rounded">
+                                    ${b.meta[lang]}
+                                </span>
+                            </div>
+                            <div class="p-5 space-y-2.5">
+                                <h3 class="text-base font-bold text-white leading-snug">${b.title[lang]}</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">${b.desc[lang]}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 space-y-2">
+                            <button type="button" onclick="openBookPreview('${b.id}')" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono-tech text-xs font-semibold transition">
+                                ${dict.book_preview_btn}
+                            </button>
+                            <button type="button" onclick="triggerResourceLink('${b.id}')" class="w-full py-2.5 px-3 rounded-xl ${hasUrl ? 'bg-[#00F5D4] text-[#07090E]' : 'bg-[#00F5D4]/15 text-[#00F5D4] border border-[#00F5D4]/35'} font-mono-tech text-xs font-bold hover:opacity-90 transition">
+                                ${hasUrl ? dict.book_open_btn : dict.book_dl_txt_btn}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 2. Приложения
+        const appsGrid = document.getElementById('appsCardsGrid');
+        if (appsGrid) {
+            appsGrid.innerHTML = appsCatalog.map(a => {
+                const url = cfg.apps[a.id];
+                return `
+                    <article id="${a.anchor}" class="portal-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="visual-banner-art border-b border-white/10">
+                                ${a.artSvg}
+                                <span class="absolute top-3.5 left-4 px-3 py-1 rounded-xl border font-mono-tech text-[10px] font-bold ${a.badgeColor}">
+                                    ${a.badge[lang]}
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-2.5">
+                                <h3 class="text-xl font-bold text-white">${a.title[lang]}</h3>
+                                <div class="font-mono-tech text-xs text-[#00F5D4]">${a.subtitle[lang]}</div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">${a.desc[lang]}</p>
+                                <div class="font-mono-tech text-[11px] text-slate-400 pt-1">${a.bookRef[lang]}</div>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap items-center gap-3">
+                            <button type="button" onclick="triggerAppLink('${a.id}')" class="flex-1 py-3 px-4 rounded-2xl ${url ? 'bg-[#00F5D4] text-[#07090E]' : 'bg-white/15 hover:bg-white/20 text-white'} font-mono-tech text-xs font-bold transition text-center">
+                                ${url ? dict.app_open_btn : dict.app_attach_btn}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 3. Автор и Паспорт авторства
+        const isDefaultName = !cfg.author.name || cfg.author.name === defaultConfig.author.name;
+        const isDefaultRole = !cfg.author.role || cfg.author.role === defaultConfig.author.role;
+        const isDefaultBio = !cfg.author.bio || cfg.author.bio === defaultConfig.author.bio;
+        const isDefaultAuth = !cfg.author.authorshipText || cfg.author.authorshipText === defaultConfig.author.authorshipText;
+
+        document.getElementById('authorNameDisplay').textContent = (lang === 'en' && isDefaultName) ? defaultConfig.author.nameEn : (cfg.author.name || defaultConfig.author.name);
+        document.getElementById('authorRoleDisplay').textContent = (lang === 'en' && isDefaultRole) ? defaultConfig.author.roleEn : (cfg.author.role || defaultConfig.author.role);
+        document.getElementById('authorBioDisplay').textContent = (lang === 'en' && isDefaultBio) ? defaultConfig.author.bioEn : (cfg.author.bio || defaultConfig.author.bio);
+        document.getElementById('authorshipRecordDisplay').textContent = (lang === 'en' && isDefaultAuth) ? defaultConfig.author.authorshipTextEn : (cfg.author.authorshipText || defaultConfig.author.authorshipText);
+
+        const avatarImg = document.getElementById('authorAvatarImg');
+        const fallbackArt = document.getElementById('authorFallbackArt');
+        if (cfg.author.avatar) {
+            avatarImg.src = cfg.author.avatar;
+            avatarImg.classList.remove('hidden');
+            fallbackArt.classList.add('hidden');
+        } else {
+            avatarImg.classList.add('hidden');
+            fallbackArt.classList.remove('hidden');
+        }
+
+        // 4. Универсальные карточки каналов автора
+        const authorCardsGrid = document.getElementById('authorCustomCardsGrid');
+        if (authorCardsGrid) {
+            authorCardsGrid.innerHTML = cfg.authorCards.map((card, idx) => {
+                const hasUrl = isHttpUrl(card.url);
+                const cBadge = (lang === 'en' && card.badgeEn) ? card.badgeEn : (card.badge || 'RESOURCE');
+                const cTitle = (lang === 'en' && card.titleEn) ? card.titleEn : card.title;
+                const cDesc = (lang === 'en' && card.descEn) ? card.descEn : card.desc;
+                return `
+                    <div class="p-4 rounded-2xl bg-[#07090E]/90 border border-white/10 hover:border-[#00F5D4]/40 transition flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between font-mono-tech text-[10px] mb-1.5">
+                                <span class="text-[#00F5D4] font-bold">${escapeHtml(card.icon || '🔗')} ${escapeHtml(cBadge)}</span>
+                            </div>
+                            <div class="font-bold text-sm text-white">${escapeHtml(cTitle)}</div>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${escapeHtml(cDesc)}</p>
+                        </div>
+                        <button type="button" onclick="handleAuthorCardAction(${idx})" class="w-full py-2 px-3 rounded-xl ${hasUrl ? 'bg-[#00F5D4]/15 text-[#00F5D4] border border-[#00F5D4]/35' : 'bg-white/10 text-slate-300'} font-mono-tech text-[11px] font-bold hover:opacity-90 transition">
+                            ${hasUrl ? dict.card_open_btn : dict.card_setup_btn}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 5. Универсальные карточки донатов и поддержки
+        const donateCardsGrid = document.getElementById('donateCardsGrid');
+        if (donateCardsGrid) {
+            donateCardsGrid.innerHTML = cfg.donateCards.map((card, idx) => {
+                const val = String(card.value || '').trim();
+                const isLink = isHttpUrl(val);
+                const hasValue = val.length > 0;
+                const dBadge = (lang === 'en' && card.badgeEn) ? card.badgeEn : (card.badge || 'SUPPORT');
+                const dTitle = (lang === 'en' && card.titleEn) ? card.titleEn : card.title;
+                const dDesc = (lang === 'en' && card.descEn) ? card.descEn : card.desc;
+                const dAction = (lang === 'en' && card.actionLabelEn) ? card.actionLabelEn : card.actionLabel;
+                return `
+                    <article class="portal-card rounded-3xl p-6 flex flex-col justify-between space-y-5 border-[#FFB703]/20">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-[#FFB703]/15 text-[#FFB703] border border-[#FFB703]/35 font-bold">
+                                    ${escapeHtml(card.icon || '💛')} ${escapeHtml(dBadge)}
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white pt-1">${escapeHtml(dTitle)}</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(dDesc)}</p>
+                            ${hasValue && !isLink ? `<div class="p-2.5 rounded-xl bg-[#07090E] border border-white/10 font-mono-tech text-xs text-[#FFB703] break-all select-all">${escapeHtml(val)}</div>` : ''}
+                        </div>
+                        <button type="button" onclick="handleDonateCardAction(${idx})" class="w-full py-3 px-4 rounded-2xl ${hasValue ? 'bg-[#FFB703] text-[#07090E]' : 'bg-white/10 hover:bg-white/15 text-slate-300'} font-mono-tech text-xs font-bold hover:opacity-90 transition">
+                            ${hasValue ? escapeHtml(dAction || (isLink ? dict.donate_open_default : dict.donate_copy_default)) : dict.donate_setup_btn}
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+    }
+
+    // =========================================================================
+    // ОБРАБОТКА КЛИКОВ ПО КАРТОЧКАМ, ССЫЛКАМ И ПАСПОРТУ АВТОРСТВА
+    // =========================================================================
+    function handleAuthorCardAction(idx) {
+        const cfg = getConfig();
+        const card = cfg.authorCards[idx];
+        if (!card) return;
+        if (isHttpUrl(card.url)) {
+            window.open(card.url.trim(), '_blank', 'noopener,noreferrer');
+        } else if (card.url && card.url.trim()) {
+            copyTextUniversal(card.url.trim(), `Copied: ${card.title}`);
+        } else {
+            openLinkManager();
+            showToast(getCurrentLang() === 'en' ? 'Enter a link or contact for this card' : 'Укажите ссылку или контакт для этой карточки');
+        }
+    }
+
+    function handleDonateCardAction(idx) {
+        const cfg = getConfig();
+        const card = cfg.donateCards[idx];
+        if (!card) return;
+        const val = String(card.value || '').trim();
+        if (!val) {
+            openLinkManager();
+            showToast(getCurrentLang() === 'en' ? 'Add a donation link or wallet details in Author Studio' : 'Укажите ссылку на донат или реквизиты в Пульте Автора');
+            return;
+        }
+        if (isHttpUrl(val)) {
+            window.open(val, '_blank', 'noopener,noreferrer');
+        } else {
+            copyTextUniversal(val, getCurrentLang() === 'en' ? `Copied: ${card.titleEn || card.title}` : `Реквизиты скопированы: ${card.title}`);
+        }
+    }
+
+    function copyCitationBlock() {
+        const cfg = getConfig();
+        const lang = getCurrentLang();
+        const name = (lang === 'en' && cfg.author.name === defaultConfig.author.name) ? defaultConfig.author.nameEn : cfg.author.name;
+        const authTxt = (lang === 'en' && cfg.author.authorshipText === defaultConfig.author.authorshipText) ? defaultConfig.author.authorshipTextEn : cfg.author.authorshipText;
+        const citation = `Canon of the Three Origins and Unified Balance (Triad Canon) — ${name}. ${authTxt}`;
+        copyTextUniversal(citation, lang === 'en' ? 'Authorship citation copied!' : 'Формула авторства и цитирования скопирована!');
+    }
+
+    function openAuthorshipProof() {
+        const cfg = getConfig();
+        if (isHttpUrl(cfg.author.proofUrl)) {
+            window.open(cfg.author.proofUrl.trim(), '_blank', 'noopener,noreferrer');
+        } else {
+            openLinkManager();
+            showToast(getCurrentLang() === 'en' ? 'Paste your authorship proof URL (registry, post, repository)' : 'Вставьте ссылку на подтверждение авторства (реестр, пост, репозиторий)');
+        }
+    }
+
+    function triggerResourceLink(bookId) {
+        const cfg = getConfig();
+        const lang = getCurrentLang();
+        const url = cfg.books[bookId];
+        if (isHttpUrl(url)) {
+            window.open(url.trim(), '_blank', 'noopener,noreferrer');
+            return;
+        }
+        if (bookId === 'archiveUrl') {
+            openLinkManager();
+            showToast(lang === 'en' ? 'Paste your sources archive URL in Author Studio' : 'Вставьте ссылку на вашу базу источников в Пульте Автора');
+            return;
+        }
+        if (bookId === 'fullSwod') {
+            const fullText = booksCatalog.map(b => `=== ${b.title[lang]} ===\n${b.summary[lang]}`).join('\n\n');
+            downloadTextFile(lang === 'en' ? 'Triad_Canon_Complete_Overview.txt' : 'Kanon_Treh_Istokov_Polny_Obzor.txt', fullText);
+            showToast(lang === 'en' ? 'Overview downloaded (attach full volume URL in Studio)' : 'Скачан сводный обзор (прикрепите ссылку на полный том в Пульте)');
+            return;
+        }
+        const book = booksCatalog.find(b => b.id === bookId);
+        if (book) {
+            downloadTextFile(`Triad_Canon_${book.id}_${lang.toUpperCase()}.txt`, `${book.title[lang]}\n\n${book.summary[lang]}`);
+            showToast((lang === 'en' ? 'Overview downloaded: ' : 'Скачан обзор: ') + book.title[lang]);
+        }
+    }
+
+    function triggerAppLink(appId) {
+        const cfg = getConfig();
+        const url = cfg.apps[appId];
+        if (isHttpUrl(url)) {
+            window.open(url.trim(), '_blank', 'noopener,noreferrer');
+        } else {
+            openLinkManager();
+            showToast(getCurrentLang() === 'en' ? 'Paste the app URL in Author Studio' : 'Вставьте готовую ссылку на это приложение в Пульте Автора');
+        }
+    }
+
+    function downloadTextFile(filename, text) {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function openBookPreview(bookId) {
+        const book = booksCatalog.find(b => b.id === bookId);
+        if (!book) return;
+        const lang = getCurrentLang();
+        document.getElementById('modalSub').textContent = `${book.badge[lang]} · ${book.meta[lang]}`;
+        document.getElementById('modalTitle').textContent = book.title[lang];
+        document.getElementById('modalBody').innerHTML = `
+            <p class="text-slate-300">${book.desc[lang]}</p>
+            <div class="p-4 rounded-2xl bg-[#07090E] border border-white/10 whitespace-pre-line text-slate-200 font-normal">${book.summary[lang]}</div>
+        `;
+        document.getElementById('modalActionBtn').onclick = () => triggerResourceLink(book.id);
+        const modal = document.getElementById('previewModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function openTocModal() {
+        const lang = getCurrentLang();
+        const dict = i18nDict[lang] || i18nDict.ru;
+        document.getElementById('modalSub').textContent = dict.toc_sub;
+        document.getElementById('modalTitle').textContent = dict.toc_title;
+        document.getElementById('modalBody').innerHTML = booksCatalog.map(b => `
+            <div class="p-4 rounded-2xl bg-[#07090E] border border-white/10 space-y-1.5">
+                <div class="font-mono-tech text-xs" style="color:${b.accent}">${b.badge[lang]} · ${b.meta[lang]}</div>
+                <div class="font-bold text-white">${b.title[lang]}</div>
+                <div class="text-xs text-slate-300 whitespace-pre-line">${b.summary[lang]}</div>
+            </div>
+        `).join('');
+        document.getElementById('modalActionBtn').onclick = () => triggerResourceLink('fullSwod');
+        const modal = document.getElementById('previewModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+        const modal = document.getElementById('previewModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // ПУЛЬТ АВТОРА: УПРАВЛЕНИЕ ССЫЛКАМИ И КАРТОЧКАМИ
+    // =========================================================================
+    let draftAuthorCards = [];
+    let draftDonateCards = [];
+
+    function renderAuthorCardsEditor() {
+        const wrap = document.getElementById('authorCardsEditorList');
+        if (!wrap) return;
+        wrap.innerHTML = draftAuthorCards.map((c, i) => `
+            <div class="p-3 rounded-2xl bg-[#07090E] border border-white/10 grid sm:grid-cols-12 gap-2 items-center">
+                <input type="text" value="${escapeHtml(c.icon)}" onchange="draftAuthorCards[${i}].icon=this.value" placeholder="Icon" class="sm:col-span-1 px-2 py-2 rounded-xl bg-[#111622] border border-white/10 text-center text-white outline-none">
+                <input type="text" value="${escapeHtml(c.badge)}" onchange="draftAuthorCards[${i}].badge=this.value" placeholder="Badge" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-white outline-none">
+                <input type="text" value="${escapeHtml(c.title)}" onchange="draftAuthorCards[${i}].title=this.value" placeholder="Title" class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-white outline-none">
+                <input type="text" value="${escapeHtml(c.desc)}" onchange="draftAuthorCards[${i}].desc=this.value" placeholder="Description" class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-white outline-none">
+                <input type="text" value="${escapeHtml(c.url)}" onchange="draftAuthorCards[${i}].url=this.value" placeholder="https://... or contact" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-[#00F5D4] outline-none">
+                <button type="button" onclick="removeAuthorCardRow(${i})" class="sm:col-span-1 py-2 rounded-xl bg-rose-500/15 text-rose-400 font-bold">✕</button>
+            </div>
+        `).join('');
+    }
+
+    function addAuthorCardRow() {
+        draftAuthorCards.push({ id: 'ac_' + Date.now(), icon: '🔗', badge: 'RESOURCE', title: 'Author Resource', desc: 'Description of resource or proof.', url: '' });
+        renderAuthorCardsEditor();
+    }
+
+    function removeAuthorCardRow(i) {
+        draftAuthorCards.splice(i, 1);
+        renderAuthorCardsEditor();
+    }
+
+    function renderDonateCardsEditor() {
+        const wrap = document.getElementById('donateCardsEditorList');
+        if (!wrap) return;
+        wrap.innerHTML = draftDonateCards.map((c, i) => `
+            <div class="p-3 rounded-2xl bg-[#07090E] border border-white/10 grid sm:grid-cols-12 gap-2 items-center">
+                <input type="text" value="${escapeHtml(c.icon)}" onchange="draftDonateCards[${i}].icon=this.value" placeholder="Icon" class="sm:col-span-1 px-2 py-2 rounded-xl bg-[#111622] border border-white/10 text-center text-white outline-none">
+                <input type="text" value="${escapeHtml(c.badge)}" onchange="draftDonateCards[${i}].badge=this.value" placeholder="Badge" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-white outline-none">
+                <input type="text" value="${escapeHtml(c.title)}" onchange="draftDonateCards[${i}].title=this.value" placeholder="Title" class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-white outline-none">
+                <input type="text" value="${escapeHtml(c.desc)}" onchange="draftDonateCards[${i}].desc=this.value" placeholder="Description" class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-white outline-none">
+                <input type="text" value="${escapeHtml(c.value)}" onchange="draftDonateCards[${i}].value=this.value" placeholder="URL or wallet/card" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-[#111622] border border-white/10 text-[#FFB703] outline-none">
+                <button type="button" onclick="removeDonateCardRow(${i})" class="sm:col-span-1 py-2 rounded-xl bg-rose-500/15 text-rose-400 font-bold">✕</button>
+            </div>
+        `).join('');
+    }
+
+    function addDonateCardRow() {
+        draftDonateCards.push({ id: 'dc_' + Date.now(), icon: '💛', badge: 'SUPPORT', title: 'Support Project', desc: 'Donation link or transfer details.', value: '', actionLabel: 'Support' });
+        renderDonateCardsEditor();
+    }
+
+    function removeDonateCardRow(i) {
+        draftDonateCards.splice(i, 1);
+        renderDonateCardsEditor();
+    }
+
+    function openLinkManager() {
+        const cfg = getConfig();
+        document.getElementById('inp-book-preface').value = cfg.books.preface || '';
+        document.getElementById('inp-book-book1').value = cfg.books.book1 || '';
+        document.getElementById('inp-book-book2').value = cfg.books.book2 || '';
+        document.getElementById('inp-book-book3').value = cfg.books.book3 || '';
+        document.getElementById('inp-book-fullSwod').value = cfg.books.fullSwod || '';
+        document.getElementById('inp-book-archiveUrl').value = cfg.books.archiveUrl || '';
+
+        document.getElementById('inp-app-neuroforge').value = cfg.apps.neuroforge || '';
+        document.getElementById('inp-app-breathforge').value = cfg.apps.breathforge || '';
+        document.getElementById('inp-app-bodyforge').value = cfg.apps.bodyforge || '';
+        document.getElementById('inp-app-triada').value = cfg.apps.triada || '';
+
+        document.getElementById('inp-author-name').value = cfg.author.name || '';
+        document.getElementById('inp-author-role').value = cfg.author.role || '';
+        document.getElementById('inp-author-avatar').value = cfg.author.avatar || '';
+        document.getElementById('inp-author-proofUrl').value = cfg.author.proofUrl || '';
+        document.getElementById('inp-author-authorshipText').value = cfg.author.authorshipText || '';
+        document.getElementById('inp-author-bio').value = cfg.author.bio || '';
+
+        draftAuthorCards = JSON.parse(JSON.stringify(cfg.authorCards));
+        draftDonateCards = JSON.parse(JSON.stringify(cfg.donateCards));
+        renderAuthorCardsEditor();
+        renderDonateCardsEditor();
+
+        const modal = document.getElementById('linkManagerModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeLinkManager() {
+        const modal = document.getElementById('linkManagerModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function saveLinkManager() {
+        const cfg = getConfig();
+        cfg.books.preface = document.getElementById('inp-book-preface').value.trim();
+        cfg.books.book1 = document.getElementById('inp-book-book1').value.trim();
+        cfg.books.book2 = document.getElementById('inp-book-book2').value.trim();
+        cfg.books.book3 = document.getElementById('inp-book-book3').value.trim();
+        cfg.books.fullSwod = document.getElementById('inp-book-fullSwod').value.trim();
+        cfg.books.archiveUrl = document.getElementById('inp-book-archiveUrl').value.trim();
+
+        cfg.apps.neuroforge = document.getElementById('inp-app-neuroforge').value.trim();
+        cfg.apps.breathforge = document.getElementById('inp-app-breathforge').value.trim();
+        cfg.apps.bodyforge = document.getElementById('inp-app-bodyforge').value.trim();
+        cfg.apps.triada = document.getElementById('inp-app-triada').value.trim();
+
+        cfg.author.name = document.getElementById('inp-author-name').value.trim() || defaultConfig.author.name;
+        cfg.author.role = document.getElementById('inp-author-role').value.trim() || defaultConfig.author.role;
+        cfg.author.avatar = document.getElementById('inp-author-avatar').value.trim();
+        cfg.author.proofUrl = document.getElementById('inp-author-proofUrl').value.trim();
+        cfg.author.authorshipText = document.getElementById('inp-author-authorshipText').value.trim() || defaultConfig.author.authorshipText;
+        cfg.author.bio = document.getElementById('inp-author-bio').value.trim() || defaultConfig.author.bio;
+
+        cfg.authorCards = draftAuthorCards;
+        cfg.donateCards = draftDonateCards;
+
+        saveConfig(cfg);
+        renderPortal();
+        closeLinkManager();
+        showToast(getCurrentLang() === 'en' ? 'All links, author cards & support saved!' : 'Все ссылки, карточки автора и донаты сохранены!');
+    }
+
+    function exportPortalConfig() {
+        const cfg = getConfig();
+        downloadTextFile('triad-canon-portal-config.json', JSON.stringify(cfg, null, 2));
+        showToast(getCurrentLang() === 'en' ? 'Config backup (JSON) downloaded' : 'Резервная копия настроек (JSON) скачана');
+    }
+
+    function downloadStandaloneHtml() {
+        saveLinkManager();
+        const cfg = getConfig();
+        let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const pattern = /const defaultConfig = \{[\s\S]*?\n    \};/;
+        const replacement = 'const defaultConfig = ' + JSON.stringify(cfg, null, 8) + ';';
+        html = html.replace(pattern, replacement);
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(getCurrentLang() === 'en' ? 'Standalone index.html downloaded!' : 'Готовый автономный index.html со всеми ссылками скачан!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const initialLang = getCurrentLang();
+        document.documentElement.setAttribute('lang', initialLang);
+        applyTranslations(initialLang);
+        renderPortal();
+    });
+    </script>
+</body>
+</html>
